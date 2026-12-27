@@ -12,7 +12,10 @@ const MENU = [
 export function SideNav() {
   const path = usePathname();
   return (
-    <nav aria-label="Menu utama" className="grid grid-cols-2 content-start lg:sticky lg:top-7 lg:w-44 lg:shrink-0 lg:grid-cols-1 lg:self-start">
+    <nav
+      aria-label="Menu utama"
+      className="grid grid-cols-2 content-start lg:sticky lg:top-28 lg:w-44 lg:shrink-0 lg:grid-cols-1 lg:self-start"
+    >
       {MENU.map(({ href, label }) => {
         const active = path.startsWith(href.slice(0, -1));
         return (
@@ -20,7 +23,7 @@ export function SideNav() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-11 items-center underline-offset-4 hover:underline ${active ? "font-bold" : ""}`}
+            className={`flex min-h-11 items-center link justify-self-start ${active ? "font-bold" : ""}`}
           >
             {label}
           </Link>

@@ -13,7 +13,7 @@ export function Photo({
   eager?: boolean;
 }) {
   return (
-    <span className={`relative block bg-photo ${className}`}>
+    <span className={`photo block bg-photo ${className}`}>
       {src && <Image src={src} alt={alt} fill loading={eager ? "eager" : "lazy"} className="object-cover" />}
     </span>
   );

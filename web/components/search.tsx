@@ -8,7 +8,8 @@ export function Search() {
   const [query, setQuery] = useState("");
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const found = PRODUCTS.filter((p) => {
-    const text = `${p.name} ${p.color?.name ?? ""} ${CATEGORIES.find((c) => c.slug === p.category)?.label}`.toLowerCase();
+    const text =
+      `${p.name} ${p.color?.name ?? ""} ${CATEGORIES.find((c) => c.slug === p.category)?.label}`.toLowerCase();
     return words.every((w) => text.includes(w));
   });
 
