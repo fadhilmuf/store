@@ -83,3 +83,5 @@ export function setQuantity(id: string, size: string, quantity: number) {
       : read().map((l) => (same(l, id, size) ? { ...l, quantity: q } : l)),
   );
 }
+
+export const clearCart = () => write(EMPTY);

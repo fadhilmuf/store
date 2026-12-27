@@ -61,6 +61,12 @@ export function CartView() {
         Total <strong>{rupiah(total)}</strong>
       </p>
       {unpriced && <p className="text-[15px] text-soft">Barang yang harganya menyusul belum dihitung di total.</p>}
+      <Link
+        href="/checkout/"
+        className="mt-6 flex min-h-13 items-center justify-center bg-ink px-6 text-white hover:bg-black sm:ml-auto sm:w-64"
+      >
+        Checkout
+      </Link>
     </div>
   );
 }
