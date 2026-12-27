@@ -52,7 +52,7 @@ export function Gallery({ images }: { images: Product["images"] }) {
           </button>
         ))}
       </div>
-      <div className="mt-2 flex justify-center md:hidden">
+      <div className={images.length > 1 ? "mt-2 flex justify-center md:hidden" : "hidden"}>
         {images.map((img, i) => (
           <button
             key={img.src}
@@ -83,16 +83,20 @@ export function Gallery({ images }: { images: Product["images"] }) {
           alt={images[open].alt}
           className="fade max-h-[calc(100dvh-104px)] max-w-[94vw] object-contain"
         />
-        <div className="flex items-center justify-between px-2">
-          <button type="button" onClick={() => step(-1)} className="min-h-13 px-4">
-            Sebelumnya
-          </button>
+        <div className="flex items-center justify-center gap-2 px-2">
+          {images.length > 1 && (
+            <button type="button" onClick={() => step(-1)} className="mr-auto min-h-13 px-4">
+              Sebelumnya
+            </button>
+          )}
           <button type="button" onClick={() => dialog.current?.close()} className="min-h-13 px-4 font-bold">
             Tutup
           </button>
-          <button type="button" onClick={() => step(1)} className="min-h-13 px-4">
-            Berikutnya
-          </button>
+          {images.length > 1 && (
+            <button type="button" onClick={() => step(1)} className="ml-auto min-h-13 px-4">
+              Berikutnya
+            </button>
+          )}
         </div>
       </dialog>
     </div>

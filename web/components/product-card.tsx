@@ -10,7 +10,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
         <li key={p.id}>
           <Reveal delay={(i % 2) * 120}>
             <Link href={productHref(p)} className="group flex flex-col gap-0.5">
-              <CardPhoto cover={p.cover} worn={p.images[0]?.src} />
+              <CardPhoto cover={p.cover} worn={p.images.find((img) => img.src !== p.cover)?.src} />
               <span className="underline-offset-4 group-hover:underline">{p.name}</span>
               <span className="text-[15px] text-soft">{sizeRange(p)}</span>
               <span className="font-bold">{priceLabel(p)}</span>

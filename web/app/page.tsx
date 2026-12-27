@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fabric } from "@/components/fabric";
 import { ProductGrid } from "@/components/product-card";
 import { Reveal, StitchLine } from "@/components/reveal";
+import { ZoomPhoto } from "@/components/zoom-photo";
 import { inCategory } from "@/lib/products";
 
 export default function Home() {
@@ -26,7 +26,11 @@ export default function Home() {
       </section>
       <section className="flex flex-col gap-8">
         <StitchLine />
-        <Fabric pattern="seigaiha" className="aspect-4/3 md:aspect-5/2" />
+        <ZoomPhoto
+          src="/kain/asanoha.jpg"
+          alt="Jahitan pola asanoha di kain indigo"
+          className="aspect-4/3 md:aspect-5/2"
+        />
         <Reveal className="flex flex-col gap-x-12 gap-y-6 md:flex-row">
           <h2 className="text-2xl leading-snug font-medium md:w-1/3">Sashiko artinya tusukan kecil</h2>
           <div className="max-w-[60ch] text-[17px] md:w-2/3">
@@ -35,7 +39,7 @@ export default function Home() {
               Polanya juga dijahit sebagai jimat pelindung pemakainya.
             </p>
             <Link href="/tentang/" className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4">
-              Coba pola lainnya
+              Lihat pola lainnya
             </Link>
           </div>
         </Reveal>
